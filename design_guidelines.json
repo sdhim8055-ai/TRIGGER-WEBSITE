@@ -1,0 +1,130 @@
+{
+  "theme": "dark",
+  "archetype": "7 (Electric & Neon)",
+  "vibe": "Aggressive, Elite Esports, Immersive, High-Contrast",
+  "colors": {
+    "background": {
+      "default": "#050505",
+      "surface": "#0F0F13",
+      "surface_elevated": "#1A1A24"
+    },
+    "primary": {
+      "default": "#FF2A2A",
+      "hover": "#FF5252",
+      "glow": "rgba(255, 42, 42, 0.5)"
+    },
+    "accent": {
+      "cyan": "#00F0FF",
+      "neon_green": "#39FF14"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "border": {
+      "default": "rgba(255, 255, 255, 0.1)",
+      "highlight": "rgba(255, 42, 42, 0.3)"
+    }
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Rajdhani, sans-serif",
+      "weights": ["600", "700"],
+      "styling": "tracking-tight uppercase",
+      "usage": "H1 (text-6xl+), H2 (text-4xl), H3 (text-2xl)"
+    },
+    "body": {
+      "font_family": "Outfit, sans-serif",
+      "weights": ["300", "400", "500"],
+      "styling": "leading-relaxed text-base md:text-lg"
+    },
+    "mono_labels": {
+      "font_family": "JetBrains Mono, monospace",
+      "weights": ["400", "700"],
+      "styling": "uppercase tracking-[0.2em] text-xs text-primary-default"
+    }
+  },
+  "layout": {
+    "spacing_philosophy": "Generous spacing. p-8 to p-32 for sections to allow the dark void to breathe. Elements should feel like they exist in a massive arena.",
+    "grids": {
+      "games": "Mode A: Tetris Grid. grid-cols-1 md:grid-cols-12 gap-6. Mix row-span-2 and col-span-4 to create asymmetry.",
+      "specs": "Mode B: Control Room Grid. grid-cols-1 md:grid-cols-4 border-collapse with visible technical borders (border-r border-b border-white/10)."
+    },
+    "borders_and_surfaces": {
+      "cards": "Glassmorphism for floating elements (bg-black/60 backdrop-blur-xl border border-white/10). Flat solid for data.",
+      "radius": "Sharp edges (rounded-none) or subtle (rounded-md) for an aggressive, technical feel. Avoid pill shapes."
+    }
+  },
+  "components_strategy": {
+    "navigation": "Fixed header, crystal glassmorphism (backdrop-blur-xl bg-black/60, border-b border-white/10). Logo left, anchor links center, WhatsApp CTA right.",
+    "hero": "Text-only oversized heading 'TRIGGER' (text-7xl to text-[9vw]), tracking-tighter, with a dark hero image overlay (bg-black/60).",
+    "buttons": "Sharp corners. Primary: bg-[#FF2A2A] text-white hover:bg-[#FF5252] shadow-[0_0_15px_rgba(255,42,42,0.5)]. Secondary: transparent with 1px border-white/20 hover:border-[#00F0FF] hover:text-[#00F0FF].",
+    "marquee": "Use react-fast-marquee for a 'Kinetic Texture' background marquee saying 'TRIGGER GAMING CAFE' in text-8xl text-white/5 outline-text.",
+    "icons": "Phosphor Icons (@phosphor-icons/react) for a sharp, technical look."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Interactive elements lift (-translate-y-1) and gain a neon drop-shadow.",
+    "scroll": "Smooth scrolling with Lenis. Elements fade and slide up on scroll.",
+    "micro_interactions": "Kinetic text on headings, snapping fast transitions (not lazy eases)."
+  },
+  "images": {
+    "hero_background": {
+      "url": "https://images.pexels.com/photos/9072216/pexels-photo-9072216.jpeg",
+      "description": "Immersive gaming room with neon lights, dark overlay applied."
+    },
+    "pc_specs": {
+      "url": "https://images.pexels.com/photos/4317157/pexels-photo-4317157.jpeg",
+      "description": "High-end RGB PC rig close-up for the specs section."
+    },
+    "cafe_interior": {
+      "url": "https://images.pexels.com/photos/9072379/pexels-photo-9072379.jpeg",
+      "description": "Rows of gaming stations, highlighting the cafe environment."
+    },
+    "tournaments": {
+      "url": "https://images.pexels.com/photos/14266493/pexels-photo-14266493.jpeg",
+      "description": "Electrifying atmosphere of an esports tournament."
+    }
+  },
+  "content_mapping": {
+    "games": ["Valorant", "CS2", "GTA V", "FIFA", "PUBG", "Fortnite", "Apex Legends", "Call of Duty", "League of Legends", "Dota 2"],
+    "location": {
+      "address": "MS Apartments, Manipal, Vidyaratna Nagar, Udupi, Karnataka 576104",
+      "phone": "096639 01700",
+      "hours": "9am–11:30pm daily",
+      "map_embed": "Use a standard Google Maps iframe with a grayscale/invert CSS filter or opacity tuning to match dark mode."
+    },
+    "pricing_tiers": [
+      {
+        "name": "Quick Play",
+        "price": "₹80/hr",
+        "features": ["Standard PC Access", "Basic Peripherals", "Cafe seating"]
+      },
+      {
+        "name": "Gamer Pass",
+        "price": "₹350/5 hrs",
+        "features": ["VIP PC Access", "Premium 240Hz Monitors", "Mechanical Keyboards"]
+      },
+      {
+        "name": "Night Owl",
+        "price": "₹600/Night",
+        "features": ["10 PM to 8 AM", "Energy Drink Included", "Full VIP setup"]
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use raw HTML/Tailwind for layout structures to achieve bento/asymmetry; avoid rigid Shadcn layout components like Cards where possible.",
+    "Install 'lenis' for momentum scrolling.",
+    "Install '@phosphor-icons/react' for icons.",
+    "Install 'react-fast-marquee' for the background text ticker.",
+    "All interactive elements MUST have 'data-testid' attributes (e.g., data-testid='whatsapp-booking-cta').",
+    "Inject fonts: Import 'Rajdhani', 'Outfit', and 'JetBrains Mono' from Google Fonts.",
+    "Ensure the hero background image is wrapped in a container with a 'bg-black/60' overlay so the hero text stands out.",
+    "For the Games Showcase, build a Tetris Bento grid mixing tall (row-span-2) and wide (col-span-2) items.",
+    "For PC Specs, use the 'Control Room' visible grid format with sharp borders."
+  ],
+  "accessibility": {
+    "contrast": "Ensure all text over neon accents is pure black (#000000) for contrast, or use white on dark surfaces.",
+    "motion": "Respect prefers-reduced-motion for marquee and scroll effects."
+  }
+}
