@@ -1,0 +1,26 @@
+{
+  "summary": "First-finish smoke test for TRIGGER gaming cafe MVP. Backend /api/, POST/GET /api/contact, and validation (422) all healthy. Frontend landing page loads with all sections; nav anchor links, WhatsApp Book Slot CTA (target=_blank + correct wa.me href), pricing tiers (Quick Play 80, Gamer Pass 350, Night Owl 600), 4 tournaments, Google Maps iframe, and the contact form end-to-end (validation toast, valid submit -> 200 + success toast + form reset) all work. Invalid email is caught by browser native HTML5 validation (graceful), and backend independently returns 422 for invalid email as verified by curl.",
+  "tested_scope": ["frontend", "backend", "integration"],
+  "passed": [
+    "GET /api/ -> 200 {'message': 'TRIGGER gaming cafe API online'}",
+    "POST /api/contact valid payload -> 200, returns id + created_at",
+    "POST /api/contact invalid email -> 422",
+    "POST /api/contact missing name/message -> 422",
+    "GET /api/contact -> 200 list with previously created record",
+    "Landing page loads with Nav, Hero, Games, Specs, Pricing, Tournaments, Contact, Footer",
+    "Nav anchor links have correct hrefs: #games, #specs, #pricing, #tournaments, #contact",
+    "Book Slot CTA target=_blank and href=https://wa.me/919663901700?text=...",
+    "Pricing tiers render: Quick Play 80/hr, Gamer Pass 350/5hr, Night Owl 600/10PM-8AM",
+    "Tournaments 0..3 all visible with prize pool content",
+    "Google Maps iframe (data-testid=location-map) loads with correct query src",
+    "Contact form empty submit -> validation toast 'Fill your name, email and message first.' (no network call)",
+    "Contact form valid submit -> success toast 'Message sent!...' and form resets (name field cleared)",
+    "Contact form invalid email -> browser native HTML5 validation prevents submission (graceful UX); backend 422 path verified via API"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Invalid-email UI toast path from the review request never fires because the input uses type=email and native validation blocks submit before axios call. This is acceptable/graceful. If the team wants a sonner toast for invalid email specifically, remove type=email or add novalidate on the form."
+}
