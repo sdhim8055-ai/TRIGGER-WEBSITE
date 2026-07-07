@@ -39,12 +39,12 @@ export default function Nav() {
           <span className="font-display font-bold text-2xl md:text-3xl tracking-tight uppercase text-white">
             Trigger
           </span>
-          <span className="font-mono-label text-[10px] text-[#00F0FF] hidden md:inline">
+          <span className="font-mono-label text-[10px] text-[#00F0FF] hidden lg:inline">
             /MANIPAL
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8">
           {links.map((l) => (
             <a
               key={l.href}
@@ -62,7 +62,7 @@ export default function Nav() {
           target="_blank"
           rel="noreferrer"
           data-testid="nav-whatsapp-cta"
-          className="hidden md:inline-flex items-center gap-2 bg-[#FF2A2A] hover:bg-[#FF5252] text-white font-mono-label text-xs px-5 py-3 glow-red glow-red-hover transition-all"
+          className="hidden lg:inline-flex items-center gap-2 bg-[#FF2A2A] hover:bg-[#FF5252] text-white font-mono-label text-xs px-5 py-3 glow-red glow-red-hover transition-all whitespace-nowrap"
         >
           <WhatsappLogo size={16} weight="bold" />
           Book Slot
@@ -70,7 +70,7 @@ export default function Nav() {
 
         <button
           data-testid="nav-mobile-toggle"
-          className="md:hidden text-white p-2"
+          className="lg:hidden text-white p-2"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -79,7 +79,7 @@ export default function Nav() {
       </div>
 
       {open && (
-        <div className="md:hidden bg-black/95 backdrop-blur-xl border-t border-white/10">
+        <div className="lg:hidden bg-black/95 backdrop-blur-xl border-t border-white/10">
           <div className="px-6 py-6 flex flex-col gap-4">
             {links.map((l) => (
               <a
